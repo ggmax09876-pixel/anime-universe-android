@@ -1,22 +1,24 @@
-ANIME UNIVERSE — SITE WEB
+ANIME UNIVERSE — ATUALIZAÇÃO WEB 0.3
 
-Conteúdo do pacote:
-- index.html: jogo completo, adaptado para desktop e celular.
-- assets/naruto-fase.webp: imagem usada na primeira fase, Caminho de Konoha.
-- assets/icon-*.png e icon.svg: ícones do site/app.
-- manifest.webmanifest e sw.js: suporte para instalar na tela inicial e cache offline.
+O que mudou:
+- Goku normal agora usa uma arte de personagem em vez do símbolo provisório.
+- Goku tem animação contínua de flutuação e reação visual ao atacar.
+- O ataque de Goku usa um projétil visual de energia azul (Kamehameha).
+- A fase 1 usa o mapa de Konoha enviado pelo usuário; a imagem foi incluída em assets/naruto-fase.webp.
+- A rota dos inimigos foi reajustada para acompanhar a estrada e a ponte do cenário.
+- O painel lateral exibe dano, alcance, ataques por segundo, DPS base/dano total, habilidade e descrição.
+- A unidade posicionada mostra eliminações, custo, valor de venda e botão de venda com reembolso de 60%.
+- Cache offline atualizado para incluir o sprite do Goku.
 
-COMO PUBLICAR NO GITHUB PAGES
-1. Extraia este ZIP no computador.
-2. No repositório do GitHub, clique em Add file > Upload files.
-3. Envie o index.html, manifest.webmanifest, sw.js e a pasta assets (selecione o conteúdo de dentro do ZIP, não envie o ZIP fechado).
-4. Clique em Commit changes.
-5. Abra Settings > Pages.
-6. Em Build and deployment, escolha Deploy from a branch.
-7. Selecione a branch main e a pasta /(root), depois clique em Save.
-8. Aguarde o GitHub Pages publicar. O endereço do site será:
-   https://SEU-USUARIO.github.io/SEU-REPOSITORIO/
+PUBLICAÇÃO NO GITHUB PAGES
+1. Extraia este ZIP.
+2. No repositório, use Add file > Upload files.
+3. Envie index.html, manifest.webmanifest, sw.js, LEIA-ME-PUBLICACAO.txt e a pasta assets inteira para a raiz.
+4. Confirme a atualização (Commit changes).
+5. Aguarde alguns minutos e atualize o site. Se o navegador mostrar versão antiga, feche e reabra ou limpe os dados do site/cache.
 
-Para abrir no Android: acesse o endereço pelo Chrome e use o menu ⋮ > Adicionar à tela inicial / Instalar app.
-
-Importante: este pacote está pronto, mas ainda não foi enviado à conta GitHub nem publicado. O envio e a ativação do Pages devem ser feitos na conta do proprietário do repositório.
+NOTAS DE TESTE
+- Todos os 11 blocos JavaScript passaram em node --check.
+- Os arquivos referenciados no HTML foram conferidos e estão incluídos no pacote.
+- O navegador headless não concluiu a renderização neste ambiente; portanto, ainda é necessário testar a partida publicada no PC e no celular.
+- O sprite do Goku é uma ilustração recortada da folha de referência gerada; a animação atual é feita pelo motor do jogo (flutuação e reação de ataque), não por uma sequência completa de quadros.

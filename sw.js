@@ -1,7 +1,7 @@
-const CACHE_NAME = 'anime-universe-web-v1';
+const CACHE_NAME = 'anime-universe-web-v2';
 const CORE_FILES = [
   './', './index.html', './manifest.webmanifest',
-  './assets/naruto-fase.webp', './assets/icon.svg',
+  './assets/naruto-fase.webp', './assets/goku-normal.png', './assets/icon.svg',
   './assets/icon-192.png', './assets/icon-512.png'
 ];
 self.addEventListener('install', event => {

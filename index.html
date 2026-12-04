@@ -32,6 +32,17 @@
 
 
 /* Gestão da unidade selecionada e menu de pausa. */
+
+.selected-avatar{overflow:hidden;flex:0 0 48px;height:58px;width:48px;display:grid;place-items:center}
+.selected-avatar img{width:100%;height:100%;object-fit:contain}
+.unit-detail-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%;margin:7px 0 3px}
+.unit-detail-grid span{display:flex;flex-direction:column;gap:2px;padding:6px 4px;border:1px solid #343d58;border-radius:6px;background:#0d1422;text-align:center}
+.unit-detail-grid b{font:800 12px var(--display);color:#f3d18a}
+.unit-detail-grid small{font-size:6px;letter-spacing:.6px;color:#8995b1}
+.ability-copy{display:block!important;padding:7px 8px;border-left:2px solid #8d83ff;background:#8d83ff12;border-radius:0 5px 5px 0;line-height:1.55!important;color:#c6cce0!important;font-size:8px!important}
+.ability-copy b{color:#c6baff}
+@media(max-width:680px){.unit-detail-grid b{font-size:11px}.selected-avatar{flex-basis:42px;width:42px;height:52px}}
+
 .selected-unit-copy{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .unit-action-button{border:1px solid #58658a;border-radius:6px;padding:7px 9px;margin-top:4px;background:#222a43;color:#dfe4f6;font:800 8px var(--font);letter-spacing:.55px;cursor:pointer;transition:.15s}
 .unit-action-button:hover:not(:disabled){filter:brightness(1.18);transform:translateY(-1px)}
@@ -228,7 +239,7 @@ window.AU_RARITIES = {
  * O avatar alternativo aparece automaticamente se o arquivo falhar.
  */
 window.AU_CHARACTERS = [
-  { id:'goku', name:'Goku', anime:'Dragon Ball', rarity:'comum', sigil:'悟', damage:16, range:132, attackSpeed:0.82, cost:100, projectile:'orb', color:'#b7c2d7', glow:'#6daaff', ability:'Kamehameha', abilityText:'Disparo concentrado de energia.', image:null },
+  { id:'goku', name:'Goku', anime:'Dragon Ball', rarity:'comum', sigil:'悟', damage:34, range:172, attackSpeed:1.05, cost:160, projectile:'kamehameha', color:'#ff9d42', glow:'#55c8ff', ability:'Kamehameha', abilityText:'Concentra energia e dispara uma onda azul que causa dano elevado.', image:'assets/goku-normal.png', dps:32.4 },
   { id:'naruto', name:'Naruto', anime:'Naruto Shippuden', rarity:'raro', sigil:'ナ', damage:24, range:151, attackSpeed:0.72, cost:140, projectile:'shuriken', color:'#61c9ff', glow:'#278cff', ability:'Rasengan', abilityText:'Esfera giratória de chakra.', image:null },
   { id:'luffy', name:'Luffy', anime:'One Piece', rarity:'epico', sigil:'ル', damage:37, range:163, attackSpeed:0.92, cost:190, projectile:'fist', color:'#bd8cff', glow:'#9a54ff', ability:'Gomu Gomu', abilityText:'Golpe elástico de longo alcance.', image:null },
   { id:'ichigo', name:'Ichigo', anime:'Bleach', rarity:'lendario', sigil:'斬', damage:58, range:180, attackSpeed:1.12, cost:250, projectile:'slash', color:'#ffd16f', glow:'#ffae46', ability:'Getsuga Tensho', abilityText:'Corte de energia espiritual.', image:null },
@@ -261,10 +272,10 @@ window.AU_WAVES = [
 window.AU_STAGES = [
   {
     id: 'naruto', number: 1, name: 'Caminho de Konoha', subtitle: 'A Vila Oculta da Folha está sob ataque.',
-    biome: 'grass', difficulty: 'INICIANTE', accent: '#72e0af', portal: { x: 1060, y: 205 },
+    biome: 'grass', difficulty: 'INICIANTE', accent: '#72e0af', portal: { x: 1090, y: 173 },
     background: 'assets/naruto-fase.webp',
     description: 'Defenda a estrada, a ponte e a entrada da Vila Oculta da Folha.',
-    path: [{x:-25,y:238},{x:55,y:238},{x:105,y:226},{x:145,y:194},{x:190,y:165},{x:250,y:155},{x:295,y:168},{x:335,y:198},{x:365,y:244},{x:382,y:300},{x:398,y:340},{x:445,y:363},{x:510,y:366},{x:565,y:353},{x:600,y:344},{x:635,y:339},{x:670,y:336},{x:735,y:336},{x:800,y:339},{x:850,y:333},{x:900,y:318},{x:930,y:294},{x:955,y:265},{x:980,y:232},{x:1005,y:208},{x:1035,y:204},{x:1060,y:208}],
+    path: [{x:-20,y:183},{x:55,y:185},{x:105,y:190},{x:155,y:213},{x:200,y:267},{x:260,y:320},{x:333,y:353},{x:400,y:367},{x:467,y:357},{x:533,y:343},{x:600,y:333},{x:667,y:327},{x:767,y:327},{x:867,y:317},{x:947,y:300},{x:993,y:273},{x:1027,y:237},{x:1060,y:200},{x:1100,y:173}],
     waves: [
       { label: 'Onda 01', enemies: ['grunt','grunt','grunt','runner','grunt','grunt'] },
       { label: 'Onda 02', enemies: ['grunt','runner','grunt','tank','runner','grunt','runner','grunt'] },
@@ -458,7 +469,7 @@ window.AU_STAGES = [
       if(this.towers.length>=MAX_TOWERS) { this.callbacks.onToast?.('Limite de 12 unidades atingido.','error'); return; }
       if(x<30||x>W-30||y<30||y>H-30||this.isOnPath(x,y,45)) { this.callbacks.onToast?.('Escolha uma área livre fora da rota.','error'); return; }
       if(this.towers.some(t=>distance(t,{x,y})<56)) { this.callbacks.onToast?.('As unidades precisam de mais espaço entre si.','error'); return; }
-      this.gold-=c.cost; this.towers.push({x,y,character:c,purchaseCost:c.cost,cooldown:.2,angle:0,kills:0});
+      this.gold-=c.cost; this.towers.push({x,y,character:c,purchaseCost:c.cost,cooldown:.2,angle:0,kills:0,damageDealt:0,attackAnim:0});
       this.vfx.burst(x,y,c.color,22,.8); this.callbacks.onGold?.(this.gold); this.callbacks.onTowerCount?.(this.towers.length);
       this.callbacks.onLog?.(`${c.name} entrou no campo de batalha.`); this.draw();
     }
@@ -533,13 +544,13 @@ window.AU_STAGES = [
       }
       for(const t of this.towers){
         t.cooldown-=dt;const target=this.enemies.filter(e=>distance(t,e)<=t.character.range).sort((a,b)=>b.progress-a.progress)[0];
-        if(target&&t.cooldown<=0){t.cooldown=t.character.attackSpeed;t.angle=Math.atan2(target.y-t.y,target.x-t.x);this.projectiles.push({x:t.x,y:t.y,target,damage:t.character.damage,color:t.character.glow,kind:t.character.projectile,character:t.character,tower:t,speed:t.character.id==='saitama'?540:430,life:2});}
+        if(t.attackAnim>0)t.attackAnim=Math.max(0,t.attackAnim-dt);if(target&&t.cooldown<=0){t.cooldown=t.character.attackSpeed;t.attackAnim=.34;t.angle=Math.atan2(target.y-t.y,target.x-t.x);this.projectiles.push({x:t.x,y:t.y,target,damage:t.character.damage,color:t.character.glow,kind:t.character.projectile,character:t.character,tower:t,speed:t.character.id==='saitama'?540:430,life:2});}
       }
       for(const p of this.projectiles){
         if(!this.enemies.includes(p.target)){p.life=0;continue;}
         const d=distance(p,p.target),step=p.speed*dt;
         if(d<=step+5){
-          p.target.hp-=p.damage;p.target.hitFlash=.12;this.vfx.burst(p.target.x,p.target.y,p.color,p.kind==='shockwave'?18:7,p.kind==='shockwave'?1.4:.65);
+          p.target.hp-=p.damage;if(p.tower)p.tower.damageDealt=(p.tower.damageDealt||0)+p.damage;p.target.hitFlash=.12;this.vfx.burst(p.target.x,p.target.y,p.color,p.kind==='shockwave'?18:7,p.kind==='shockwave'?1.4:.65);
           if(p.kind==='slash')this.vfx.slash(p.target.x,p.target.y,p.color,Math.random()*.8-.4);
           p.life=0;
           if(p.target.hp<=0){const dead=p.target;this.enemies=this.enemies.filter(e=>e!==dead);this.gold+=dead.reward;const tower=this.towers.find(t=>t===p.tower);if(tower)tower.kills++;this.callbacks.onGold?.(this.gold);this.callbacks.onEnemyKilled?.(dead,this.gold);}
@@ -601,10 +612,26 @@ window.AU_STAGES = [
       const color=this.stage.biome==='volcano'?'#ff865b':this.stage.biome==='astral'?'#c7a2ff':'#6bdcff';
       c.scale(pulse,pulse);c.shadowColor=color;c.shadowBlur=26;c.strokeStyle=color;c.lineWidth=5;c.beginPath();c.ellipse(0,0,25,42,0,0,Math.PI*2);c.stroke();c.shadowBlur=10;c.strokeStyle='#f2f4ff';c.lineWidth=1.5;c.beginPath();c.ellipse(0,0,16,33,0,0,Math.PI*2);c.stroke();c.fillStyle=color;c.globalAlpha=.18;c.beginPath();c.ellipse(0,0,18,34,0,0,Math.PI*2);c.fill();c.globalAlpha=1;c.restore();c.fillStyle='#e7efff';c.font='bold 10px sans-serif';c.textAlign='center';c.fillText('PORTAL',p.x,p.y+55);
     }
-    drawTower(c,t){const color=t.character.color;c.save();c.translate(t.x,t.y);c.fillStyle='#07121dcc';c.beginPath();c.ellipse(0,10,20,11,0,0,Math.PI*2);c.fill();c.strokeStyle=color;c.globalAlpha=.55;c.lineWidth=2;c.beginPath();c.arc(0,0,16,0,Math.PI*2);c.stroke();c.globalAlpha=1;const grad=c.createRadialGradient(-5,-7,2,0,0,16);grad.addColorStop(0,'#39415b');grad.addColorStop(1,'#111827');c.fillStyle=grad;c.beginPath();c.arc(0,0,14,0,Math.PI*2);c.fill();c.strokeStyle=color;c.lineWidth=2;c.stroke();if(t.character.sprite){c.save();c.beginPath();c.arc(0,0,11,0,Math.PI*2);c.clip();c.drawImage(t.character.sprite,-11,-11,22,22);c.restore();}else{c.fillStyle=color;c.shadowColor=color;c.shadowBlur=13;c.font='900 13px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t.character.sigil,0,1);}c.shadowBlur=0;c.restore();}
+    drawTower(c,t){
+      const color=t.character.color, isGoku=t.character.id==='goku';
+      c.save();c.translate(t.x,t.y);
+      c.fillStyle='#07121dcc';c.beginPath();c.ellipse(0,15,isGoku?22:20,10,0,0,Math.PI*2);c.fill();
+      c.globalAlpha=.55;c.strokeStyle=color;c.lineWidth=2;c.beginPath();c.arc(0,0,isGoku?24:16,0,Math.PI*2);c.stroke();c.globalAlpha=1;
+      if(isGoku&&t.character.sprite){
+        const bob=Math.sin(this.elapsed*7+(t.x*.03))*2.2;
+        const recoil=t.attackAnim>0?Math.sin((.34-t.attackAnim)/.34*Math.PI)*5:0;
+        c.save();c.translate(-recoil,bob);c.shadowColor='#ff9d42';c.shadowBlur=12;
+        c.drawImage(t.character.sprite,-23,-51,46,68);c.restore();
+        if(t.attackAnim>0){c.globalAlpha=.45;c.strokeStyle='#66d8ff';c.lineWidth=3;c.shadowColor='#3cbcff';c.shadowBlur=18;c.beginPath();c.arc(0,-18,31+Math.sin(this.elapsed*35)*3,0,Math.PI*2);c.stroke();}
+      }else{
+        const grad=c.createRadialGradient(-5,-7,2,0,0,16);grad.addColorStop(0,'#39415b');grad.addColorStop(1,'#111827');c.fillStyle=grad;c.beginPath();c.arc(0,0,14,0,Math.PI*2);c.fill();c.strokeStyle=color;c.lineWidth=2;c.stroke();
+        if(t.character.sprite)c.drawImage(t.character.sprite,-11,-11,22,22);else{c.fillStyle=color;c.shadowColor=color;c.shadowBlur=13;c.font='900 13px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t.character.sigil,0,1);}
+      }
+      c.shadowBlur=0;c.restore();
+    }
     drawSelectedTowerRange(c,t){c.save();c.strokeStyle=t.character.color;c.fillStyle=t.character.color;c.globalAlpha=.12;c.beginPath();c.arc(t.x,t.y,t.character.range,0,Math.PI*2);c.fill();c.globalAlpha=.85;c.setLineDash([7,6]);c.lineWidth=2;c.beginPath();c.arc(t.x,t.y,t.character.range,0,Math.PI*2);c.stroke();c.setLineDash([]);c.globalAlpha=1;c.strokeStyle='#ffffff';c.lineWidth=2;c.beginPath();c.arc(t.x,t.y,23,0,Math.PI*2);c.stroke();c.restore();}
     drawEnemy(c,e){c.save();c.translate(e.x,e.y);c.shadowColor=e.color;c.shadowBlur=e.hitFlash>0?22:8;c.fillStyle=e.hitFlash>0?'#fff':e.color;c.beginPath();c.arc(0,0,e.radius,0,Math.PI*2);c.fill();c.shadowBlur=0;c.strokeStyle='#ffe8ee';c.globalAlpha=.7;c.lineWidth=1.5;c.stroke();c.globalAlpha=1;c.fillStyle='#202038';c.beginPath();c.arc(-4,-2,2,0,Math.PI*2);c.arc(4,-2,2,0,Math.PI*2);c.fill();c.fillStyle='#0a0f19';c.fillRect(-e.radius,-e.radius-8,e.radius*2,3);c.fillStyle='#ff637e';c.fillRect(-e.radius,-e.radius-8,e.radius*2*clamp(e.hp/e.maxHp,0,1),3);c.restore();}
-    drawProjectile(c,p){c.save();c.translate(p.x,p.y);c.shadowColor=p.color;c.shadowBlur=15;c.fillStyle=p.color;if(p.kind==='slash'){c.rotate(Math.atan2(p.target.y-p.y,p.target.x-p.x));c.fillRect(-8,-2,16,4);}else if(p.kind==='shuriken'){c.rotate(this.elapsed*15);c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?4:10;c.lineTo(Math.cos(a)*r,Math.sin(a)*r);}c.closePath();c.fill();}else if(p.kind==='shockwave'){c.beginPath();c.arc(0,0,7,0,Math.PI*2);c.fill();c.strokeStyle='#fff';c.lineWidth=1;c.beginPath();c.arc(0,0,11,0,Math.PI*2);c.stroke();}else if(p.kind==='fist'){c.beginPath();c.roundRect(-7,-5,14,10,4);c.fill();}else{c.beginPath();c.arc(0,0,6,0,Math.PI*2);c.fill();c.strokeStyle='#fff';c.globalAlpha=.7;c.stroke();}c.restore();}
+    drawProjectile(c,p){c.save();c.translate(p.x,p.y);c.shadowColor=p.color;c.shadowBlur=15;c.fillStyle=p.color;if(p.kind==='kamehameha'){c.rotate(Math.atan2(p.target.y-p.y,p.target.x-p.x));c.globalAlpha=.95;c.fillStyle='#bff5ff';c.shadowColor='#35bfff';c.shadowBlur=20;c.beginPath();c.ellipse(0,0,17,7,0,0,Math.PI*2);c.fill();c.fillStyle='#38baff';c.beginPath();c.ellipse(-3,0,23,3,0,0,Math.PI*2);c.fill();}else if(p.kind==='slash'){c.rotate(Math.atan2(p.target.y-p.y,p.target.x-p.x));c.fillRect(-8,-2,16,4);}else if(p.kind==='shuriken'){c.rotate(this.elapsed*15);c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?4:10;c.lineTo(Math.cos(a)*r,Math.sin(a)*r);}c.closePath();c.fill();}else if(p.kind==='shockwave'){c.beginPath();c.arc(0,0,7,0,Math.PI*2);c.fill();c.strokeStyle='#fff';c.lineWidth=1;c.beginPath();c.arc(0,0,11,0,Math.PI*2);c.stroke();}else if(p.kind==='fist'){c.beginPath();c.roundRect(-7,-5,14,10,4);c.fill();}else{c.beginPath();c.arc(0,0,6,0,Math.PI*2);c.fill();c.strokeStyle='#fff';c.globalAlpha=.7;c.stroke();}c.restore();}
     drawPlacementPreview(c){const p=this.hover,valid=!this.isOnPath(p.x,p.y,45)&&p.x>30&&p.x<W-30&&p.y>30&&p.y<H-30&&!this.towers.some(t=>distance(t,p)<56);c.save();c.globalAlpha=.16;c.fillStyle=valid?this.selectedCharacter.color:'#ff647d';c.beginPath();c.arc(p.x,p.y,this.selectedCharacter.range,0,Math.PI*2);c.fill();c.globalAlpha=.8;c.strokeStyle=valid?this.selectedCharacter.color:'#ff647d';c.setLineDash([5,5]);c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,17,0,Math.PI*2);c.stroke();c.setLineDash([]);c.globalAlpha=.8;c.fillStyle=valid?this.selectedCharacter.color:'#ff647d';c.font='bold 10px sans-serif';c.textAlign='center';c.fillText(valid?'POSICIONAR':'BLOQUEADO',p.x,p.y-25);c.restore();}
   }
   window.AU_Game = TowerDefenseGame;
@@ -659,12 +686,14 @@ window.AU_STAGES = [
       const rank = rarity(tower.character.rarity);
       const refund = Math.floor((tower.purchaseCost || tower.character.cost) * 0.60);
       $('selectedUnitPanel').innerHTML = `
-        <div class="selected-avatar" style="--sel-color:${tower.character.color};--sel-bg:${tower.character.color}18">${tower.character.sigil}</div>
+        <div class="selected-avatar" style="--sel-color:${tower.character.color};--sel-bg:${tower.character.color}18">${tower.character.sprite?`<img src="${tower.character.image}" alt="${tower.character.name}">`:tower.character.sigil}</div>
         <div class="selected-unit-copy"><strong>${tower.character.name} <span style="color:${rank.color}">• ${rank.label}</span></strong>
-        <small>Unidade posicionada · ${tower.kills} eliminações</small>
-        <small>Custo original: ${tower.purchaseCost || tower.character.cost} ouro</small>
-        <button class="unit-action-button sell-action" id="sellTowerBtn" ${game.paused ? 'disabled' : ''}>VENDER · RECEBER ${refund} OURO</button>
-        <small class="refund-note">Reembolso de 60% do custo. Pressione F para vender.</small></div>`;
+        <small>UNIDADE NO CAMPO · ${tower.kills} eliminações</small>
+        <div class="unit-detail-grid"><span><b>${tower.character.damage}</b><small>DANO</small></span><span><b>${tower.character.range}</b><small>ALCANCE</small></span><span><b>${(1/tower.character.attackSpeed).toFixed(2)}x</b><small>ATAQUES/S</small></span><span><b>${tower.damageDealt||0}</b><small>DANO TOTAL</small></span></div>
+        <small class="ability-copy"><b>${tower.character.ability}</b> — ${tower.character.abilityText}</small>
+        <small>Custo: ${tower.purchaseCost || tower.character.cost} ouro · Venda: ${refund} ouro</small>
+        <button class="unit-action-button sell-action" id="sellTowerBtn" ${game.paused ? 'disabled' : ''}>VENDER PERSONAGEM · +${refund} OURO</button>
+        <small class="refund-note">Você recupera 60% do custo. Atalho: F.</small></div>`;
       $('canvasHint').classList.add('hidden');
       return;
     }
@@ -672,9 +701,11 @@ window.AU_STAGES = [
     if (character) {
       const rank = rarity(character.rarity);
       $('selectedUnitPanel').innerHTML = `
-        <div class="selected-avatar" style="--sel-color:${character.color};--sel-bg:${character.color}18">${character.sigil}</div>
+        <div class="selected-avatar" style="--sel-color:${character.color};--sel-bg:${character.color}18">${character.sprite?`<img src="${character.image}" alt="${character.name}">`:character.sigil}</div>
         <div class="selected-unit-copy"><strong>${character.name} <span style="color:${rank.color}">• ${rank.label}</span></strong>
-        <small>${character.ability} · ${character.cost} ouro</small>
+        <small>${character.anime} · ${character.cost} ouro</small>
+        <div class="unit-detail-grid"><span><b>${character.damage}</b><small>DANO</small></span><span><b>${character.range}</b><small>ALCANCE</small></span><span><b>${(1/character.attackSpeed).toFixed(2)}x</b><small>ATAQUES/S</small></span><span><b>${(character.damage/character.attackSpeed).toFixed(1)}</b><small>DPS BASE</small></span></div>
+        <small class="ability-copy"><b>${character.ability}</b> — ${character.abilityText}</small>
         <button class="unit-action-button cancel-action" id="cancelSelectionBtn">CANCELAR SELEÇÃO</button>
         <small class="refund-note">Clique no mesmo cartão ou pressione ESC para desmarcar.</small></div>`;
       $('canvasHint').classList.add('hidden');
