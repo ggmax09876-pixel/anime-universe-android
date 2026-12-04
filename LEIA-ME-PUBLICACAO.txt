@@ -1,0 +1,22 @@
+ANIME UNIVERSE — SITE WEB
+
+Conteúdo do pacote:
+- index.html: jogo completo, adaptado para desktop e celular.
+- assets/naruto-fase.webp: imagem usada na primeira fase, Caminho de Konoha.
+- assets/icon-*.png e icon.svg: ícones do site/app.
+- manifest.webmanifest e sw.js: suporte para instalar na tela inicial e cache offline.
+
+COMO PUBLICAR NO GITHUB PAGES
+1. Extraia este ZIP no computador.
+2. No repositório do GitHub, clique em Add file > Upload files.
+3. Envie o index.html, manifest.webmanifest, sw.js e a pasta assets (selecione o conteúdo de dentro do ZIP, não envie o ZIP fechado).
+4. Clique em Commit changes.
+5. Abra Settings > Pages.
+6. Em Build and deployment, escolha Deploy from a branch.
+7. Selecione a branch main e a pasta /(root), depois clique em Save.
+8. Aguarde o GitHub Pages publicar. O endereço do site será:
+   https://SEU-USUARIO.github.io/SEU-REPOSITORIO/
+
+Para abrir no Android: acesse o endereço pelo Chrome e use o menu ⋮ > Adicionar à tela inicial / Instalar app.
+
+Importante: este pacote está pronto, mas ainda não foi enviado à conta GitHub nem publicado. O envio e a ativação do Pages devem ser feitos na conta do proprietário do repositório.
